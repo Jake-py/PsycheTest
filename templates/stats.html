@@ -1,0 +1,23 @@
+{% extends 'base.html' %}
+
+{% block title %}Statistics{% endblock %}
+
+{% block content %}
+<h2>Survey Statistics</h2>
+<canvas id="statsChart" width="400" height="200"></canvas>
+<script>
+const ctx = document.getElementById('statsChart').getContext('2d');
+const chart = new Chart(ctx, {
+    type: 'bar',
+    data: {
+        labels: [{% for stat in stats %}"{{ stat.option__text }}", {% endfor %}],
+        datasets: [{
+            label: 'Answers',
+            data: [{% for stat in stats %}{{ stat.count }}, {% endfor %}],
+            backgroundColor: 'rgba(75, 192, 192, 0.2)',
+            borderColor: 'rgba(75, 192, 192, 1)',
+        }]
+    },
+});
+</script>
+{% endblock %}

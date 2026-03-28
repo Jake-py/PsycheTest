@@ -1,0 +1,111 @@
+{% extends 'base.html' %}
+{% load crispy_forms_tags site_i18n %}
+
+{% block title %}{% tr 'register_title' %} | PsycheTest{% endblock %}
+
+{% block extra_css %}
+<style>
+    .auth-page {
+        min-height: calc(100vh - 7rem);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    .auth-card {
+        width: 100%;
+        max-width: 560px;
+        padding: 2.25rem;
+    }
+
+    .auth-title {
+        font-size: clamp(2rem, 4vw, 2.6rem);
+        font-weight: 700;
+        margin-bottom: 0.75rem;
+    }
+
+    .auth-subtitle {
+        color: var(--text-soft);
+        margin-bottom: 1.75rem;
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<section class="auth-page">
+    <div class="glass-card auth-card">
+        <div class="mb-4">
+            <p class="text-uppercase small fw-semibold mb-2">PsycheTest</p>
+            <h1 class="auth-title">{% tr 'register_title' %}</h1>
+            <p class="auth-subtitle">{% tr 'register_subtitle' %}</p>
+        </div>
+
+        <form method="post" novalidate>
+            {% csrf_token %}
+            {{ form.username|as_crispy_field }}
+            {{ form.email|as_crispy_field }}
+            {{ form.course|as_crispy_field }}
+            {{ form.department|as_crispy_field }}
+            {{ form.group|as_crispy_field }}
+            {{ form.password1|as_crispy_field }}
+            {{ form.password2|as_crispy_field }}
+            <button type="submit" class="btn btn-success w-100 mt-3">{% tr 'register_submit' %}</button>
+        </form>
+
+        <p class="mt-4 mb-0 text-center">
+            {% tr 'register_have_account' %} <a href="{% url 'login' %}">{% tr 'login_submit' %}</a>
+        </p>
+    </div>
+</section>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    const courseSelect = document.getElementById('{{ form.course.id_for_label }}');
+    const departmentSelect = document.getElementById('{{ form.department.id_for_label }}');
+    const groupSelect = document.getElementById('{{ form.group.id_for_label }}');
+
+    if (!courseSelect || !departmentSelect || !groupSelect) {
+        return;
+    }
+
+    const allGroups = [
+        {% for group in form.group.field.queryset %}
+            {
+                id: '{{ group.id }}',
+                course: '{{ group.course }}',
+                departmentId: '{{ group.department_id }}',
+                label: '{{ group.course }} / {{ group.department.name|escapejs }} / {{ group.name|escapejs }}'
+            },
+        {% endfor %}
+    ];
+
+    function renderGroups() {
+        const selectedCourse = courseSelect.value;
+        const selectedDepartment = departmentSelect.value;
+        const previousValue = groupSelect.value;
+        groupSelect.innerHTML = '<option value="">---------</option>';
+
+        allGroups
+            .filter(function(group) {
+                return (!selectedCourse || group.course === selectedCourse) &&
+                    (!selectedDepartment || group.departmentId === selectedDepartment);
+            })
+            .forEach(function(group) {
+                const option = document.createElement('option');
+                option.value = group.id;
+                option.textContent = group.label;
+                if (group.id === previousValue) {
+                    option.selected = true;
+                }
+                groupSelect.appendChild(option);
+            });
+    }
+
+    courseSelect.addEventListener('change', renderGroups);
+    departmentSelect.addEventListener('change', renderGroups);
+    renderGroups();
+});
+</script>
+{% endblock %}

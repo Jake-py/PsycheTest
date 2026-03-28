@@ -1,0 +1,54 @@
+{% extends 'base.html' %}
+{% load crispy_forms_tags site_i18n %}
+
+{% block title %}{% tr 'login_title' %} | PsycheTest{% endblock %}
+
+{% block extra_css %}
+<style>
+    .auth-page {
+        min-height: calc(100vh - 7rem);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    .auth-card {
+        width: 100%;
+        max-width: 480px;
+        padding: 2.25rem;
+    }
+
+    .auth-title {
+        font-size: clamp(2rem, 4vw, 2.6rem);
+        font-weight: 700;
+        margin-bottom: 0.75rem;
+    }
+
+    .auth-subtitle {
+        color: var(--text-soft);
+        margin-bottom: 1.75rem;
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<section class="auth-page">
+    <div class="glass-card auth-card">
+        <div class="mb-4">
+            <p class="text-uppercase small fw-semibold mb-2">PsycheTest</p>
+            <h1 class="auth-title">{% tr 'login_title' %}</h1>
+            <p class="auth-subtitle">{% tr 'login_subtitle' %}</p>
+        </div>
+
+        <form method="post" novalidate>
+            {% csrf_token %}
+            {{ form|crispy }}
+            <button type="submit" class="btn btn-primary w-100 mt-3">{% tr 'login_submit' %}</button>
+        </form>
+
+        <p class="mt-4 mb-0 text-center">
+            {% tr 'login_no_account' %} <a href="{% url 'register' %}">{% tr 'register_submit' %}</a>
+        </p>
+    </div>
+</section>
+{% endblock %}

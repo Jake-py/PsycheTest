@@ -1,0 +1,63 @@
+{% extends 'base.html' %}
+{% load site_i18n %}
+
+{% block title %}PsycheTest - Психологические опросы{% endblock %}
+
+{% block extra_css %}
+<style>
+    .hero-wrap {
+        min-height: calc(100vh - 7rem);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    .hero-card {
+        width: 100%;
+        max-width: 760px;
+        padding: 3rem;
+        text-align: center;
+    }
+
+    .hero-badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.5rem;
+        padding: 0.45rem 0.85rem;
+        border-radius: 999px;
+        background: var(--surface-muted);
+        color: var(--text-soft);
+        margin-bottom: 1.25rem;
+    }
+
+    .hero-title {
+        font-size: clamp(2.6rem, 7vw, 4.5rem);
+        font-weight: 800;
+        line-height: 0.95;
+        margin-bottom: 1rem;
+    }
+
+    .hero-text {
+        max-width: 540px;
+        margin: 0 auto 2rem;
+        color: var(--text-soft);
+        font-size: 1.05rem;
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<section class="hero-wrap">
+    <div class="glass-card hero-card">
+        <div class="hero-badge">
+            <span>{% tr 'home_badge' %}</span>
+        </div>
+        <h1 class="hero-title">{% tr 'home_title' %}</h1>
+        <p class="hero-text">{% tr 'home_text' %}</p>
+        <div class="d-flex flex-column flex-sm-row justify-content-center gap-3">
+            <a class="btn btn-primary btn-lg px-4" href="{% url 'login' %}">{% tr 'login_submit' %}</a>
+            <a class="btn btn-success btn-lg px-4" href="{% url 'register' %}">{% tr 'register_submit' %}</a>
+        </div>
+    </div>
+</section>
+{% endblock %}

@@ -1,0 +1,100 @@
+{% extends 'base.html' %}
+{% load crispy_forms_tags site_i18n %}
+
+{% block title %}{% tr 'admin_title' %}{% endblock %}
+
+{% block content %}
+<div class="row g-4">
+    <div class="col-lg-8">
+        <div class="glass-card p-4">
+            <div class="d-flex justify-content-between align-items-center mb-3">
+                <div>
+                    <span class="badge-soft">{% tr 'users' %}</span>
+                    <h2 class="mt-3 mb-0">{% tr 'admin_title' %}</h2>
+                </div>
+            </div>
+
+            <div class="table-responsive">
+                <table class="table align-middle">
+                    <thead>
+                        <tr>
+                            <th>{% tr 'username' %}</th>
+                            <th>{% tr 'email' %}</th>
+                            <th>{% tr 'role' %}</th>
+                            <th>{% tr 'course' %}</th>
+                            <th>{% tr 'department' %}</th>
+                            <th>{% tr 'group' %}</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for user in users %}
+                            <tr>
+                                <td>{{ user.username }}</td>
+                                <td>{{ user.email|default:'-' }}</td>
+                                <td>{{ user.get_role_display }}</td>
+                                <td>{{ user.course|default:'-' }}</td>
+                                <td>{{ user.department|default:'-' }}</td>
+                                <td>{{ user.group.name|default:'-' }}</td>
+                            </tr>
+                        {% empty %}
+                            <tr>
+                                <td colspan="6">-</td>
+                            </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-lg-4">
+        <div class="glass-card p-4 mb-4">
+            <h3 class="h4 mb-3">{% tr 'admin_sidebar_title' %}</h3>
+            {% for item in course_tree %}
+                <div class="mb-3">
+                    <div class="fw-semibold mb-2">{% tr 'course' %} {{ item.course }}</div>
+                    {% if item.departments %}
+                        {% for department_data in item.departments %}
+                            <div class="ps-3 mb-2">
+                                <div class="fw-medium">{{ department_data.department.name }}</div>
+                                {% for group in department_data.groups %}
+                                    <div class="ps-3 mt-2">
+                                        <div>{{ group.name }}</div>
+                                        <div class="ps-3 small text-muted">
+                                            {% for student in group.students.all %}
+                                                <div>{{ student.username }}</div>
+                                            {% empty %}
+                                                <div>-</div>
+                                            {% endfor %}
+                                        </div>
+                                    </div>
+                                {% endfor %}
+                            </div>
+                        {% endfor %}
+                    {% else %}
+                        <div class="ps-3 text-muted small">{% tr 'group_tree_empty' %}</div>
+                    {% endif %}
+                </div>
+            {% endfor %}
+        </div>
+
+        <div class="glass-card p-4 mb-4">
+            <h3 class="h5 mb-3">{% tr 'add_department' %}</h3>
+            <form method="post" action="{% url 'department_create' %}">
+                {% csrf_token %}
+                {{ department_form|crispy }}
+                <button type="submit" class="btn btn-primary w-100">{% tr 'save' %}</button>
+            </form>
+        </div>
+
+        <div class="glass-card p-4">
+            <h3 class="h5 mb-3">{% tr 'add_group' %}</h3>
+            <form method="post" action="{% url 'group_create' %}">
+                {% csrf_token %}
+                {{ group_form|crispy }}
+                <button type="submit" class="btn btn-success w-100">{% tr 'save' %}</button>
+            </form>
+        </div>
+    </div>
+</div>
+{% endblock %}

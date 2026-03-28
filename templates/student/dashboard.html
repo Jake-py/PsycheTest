@@ -1,0 +1,41 @@
+{% extends 'base.html' %}
+{% load site_i18n %}
+
+{% block title %}{% tr 'student_dashboard' %}{% endblock %}
+
+{% block content %}
+<div class="glass-card p-4">
+    <div class="d-flex flex-column flex-md-row justify-content-between gap-3 mb-4">
+        <div>
+            <span class="badge-soft">{% tr 'student_dashboard' %}</span>
+            <h2 class="mt-3 mb-1">{% tr 'available_surveys' %}</h2>
+            <p class="text-muted mb-0">{{ user.course|default:'-' }} курс / {{ user.department|default:'-' }} / {{ user.group|default:'-' }}</p>
+        </div>
+    </div>
+
+    <div class="row g-3">
+        {% for card in survey_cards %}
+            <div class="col-lg-6">
+                <div class="card p-4 h-100">
+                    <h3 class="h5 mb-2">{{ card.survey.title }}</h3>
+                    <p class="text-muted mb-3">{{ card.survey.description|default:'-' }}</p>
+                    {% if card.response %}
+                        <div class="mb-3">
+                            <span class="badge" style="background: {{ card.response.result_color }}; color: {% if card.response.result_color == '#ffc107' %}#222{% else %}#fff{% endif %};">
+                                {{ card.response.result_label }}
+                            </span>
+                        </div>
+                        <div class="text-muted small">{% tr 'completed' %}</div>
+                    {% else %}
+                        <a href="{% url 'take_survey' card.survey.id %}" class="btn btn-primary mt-auto">{% tr 'take_survey' %}</a>
+                    {% endif %}
+                </div>
+            </div>
+        {% empty %}
+            <div class="col-12">
+                <div class="card p-4 text-muted">{% tr 'no_available_surveys' %}</div>
+            </div>
+        {% endfor %}
+    </div>
+</div>
+{% endblock %}
