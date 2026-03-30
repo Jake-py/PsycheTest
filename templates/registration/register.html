@@ -27,6 +27,7 @@
     .auth-subtitle {
         color: var(--text-soft);
         margin-bottom: 1.75rem;
+        white-space: pre-line;
     }
 </style>
 {% endblock %}
@@ -37,7 +38,10 @@
         <div class="mb-4">
             <p class="text-uppercase small fw-semibold mb-2">PsycheTest</p>
             <h1 class="auth-title">{% tr 'register_title' %}</h1>
-            <p class="auth-subtitle">{% tr 'register_subtitle' %}</p>
+            <p class="auth-subtitle">Проверим только это:
+Опасный
+или
+Не опасный :)</p>
         </div>
 
         <form method="post" novalidate>

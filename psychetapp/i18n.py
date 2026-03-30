@@ -18,7 +18,7 @@ TRANSLATIONS = {
         'en': 'Psychological survey platform',
     },
     'home_title': {
-        'ru': 'Вход и регистрация в одном спокойном экране',
+        'ru': 'Проверим только это: \nОпасный \nили \nНе опасный :)',
         'uz': 'Kirish va ro‘yxatdan o‘tish bitta sokin ekranda',
         'en': 'Login and registration in one calm screen',
     },
